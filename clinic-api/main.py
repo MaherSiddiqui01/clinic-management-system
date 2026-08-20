@@ -21,7 +21,9 @@ app.add_middleware(
 
 Base.metadata.create_all(bind=engine)
 
-SECRET_KEY = "secret"
+import os
+
+SECRET_KEY = os.getenv("SECRET_KEY", "secret")
 ALGORITHM = "HS256"
 
 security = HTTPBearer()
