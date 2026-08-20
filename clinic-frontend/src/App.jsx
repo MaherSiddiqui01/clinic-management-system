@@ -22,7 +22,7 @@ export default function App() {
 
   // login
   const login = async () => {
-    const res = await fetch("http://127.0.0.1:8000/login", {
+    const res = await fetch("https://clinic-api-yg3y.onrender.com/login", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -39,7 +39,7 @@ export default function App() {
 
   // get patients
   const getPatients = async () => {
-    const res = await fetch("http://127.0.0.1:8000/patients", {
+    const res = await fetch("https://clinic-api-yg3y.onrender.com/patients", {
       headers: {
         Authorization: `Bearer ${token}`
       }
@@ -50,13 +50,13 @@ export default function App() {
   };
 
   const getDoctors = async () => {
-    const res = await fetch("http://127.0.0.1:8000/doctors");
+    const res = await fetch("https://clinic-api-yg3y.onrender.com/doctors");
     const data = await res.json();
     setDoctors(data);
   };
 
   const createAppointment = async () => {
-    await fetch("http://127.0.0.1:8000/appointments", {
+    await fetch("https://clinic-api-yg3y.onrender.com/appointments", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -73,7 +73,7 @@ export default function App() {
   };
 
   const getAppointments = async () => {
-      const res = await fetch("http://127.0.0.1:8000/appointments", {
+      const res = await fetch("https://clinic-api-yg3y.onrender.com/appointments", {
         headers: {
           Authorization: `Bearer ${token}`
         }
@@ -84,7 +84,7 @@ export default function App() {
     };
 
   const deleteAppointment = async (id) => {
-    await fetch(`http://127.0.0.1:8000/appointments/${id}`, {
+    await fetch(`https://clinic-api-yg3y.onrender.com/appointments/${id}`, {
       method: "DELETE",
       headers: {
         Authorization: `Bearer ${token}`
@@ -96,7 +96,7 @@ export default function App() {
 
   // add patient (now correctly placed)
   const addPatient = async () => {
-    await fetch("http://127.0.0.1:8000/patients", {
+    await fetch("https://clinic-api-yg3y.onrender.com/patients", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -113,7 +113,7 @@ export default function App() {
   };
 
   const deletePatient = async (id) => {
-    await fetch(`http://127.0.0.1:8000/patients/${id}`, {
+    await fetch(`https://clinic-api-yg3y.onrender.com/patients/${id}`, {
       method: "DELETE",
       headers: {
         Authorization: `Bearer ${token}`
@@ -127,32 +127,33 @@ export default function App() {
     <div className="min-h-screen bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center p-6">
 
       {/* LOGIN SCREEN */}
-      {!token ? (
-        <div className="bg-white p-6 rounded-2xl shadow-lg w-80 flex flex-col gap-3">
+    {!token ? (
+      <div className="bg-white p-6 rounded-2xl shadow-lg w-80 flex flex-col gap-3">
 
-          <h2 className="text-xl font-semibold text-center">Login</h2>
+        <h2 className="text-xl font-semibold text-center">Login</h2>
 
-          <input
-            placeholder="Username"
-            className="border p-2 rounded-lg"
-            onChange={(e) => setUsername(e.target.value)}
-          />
+        <input
+          placeholder="Username"
+          className="border p-2 rounded-lg"
+          onChange={(e) => setUsername(e.target.value)}
+        />
 
-          <input
-            type="password"
-            placeholder="Password"
-            className="border p-2 rounded-lg"
-            onChange={(e) => setPassword(e.target.value)}
-          />
+        <input
+          type="password"
+          placeholder="Password"
+          className="border p-2 rounded-lg"
+          onChange={(e) => setPassword(e.target.value)}
+        />
 
-          <button
-            onClick={login}
-            className="bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg"
-          >
-            Login
-          </button>
-        </div>
-      ) : (
+        <button
+          onClick={login}
+          className="bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg"
+        >
+          Login
+        </button>
+
+      </div>
+    ) : (
 
         /* DASHBOARD */
         <div className="max-w-xl w-full bg-white p-6 rounded-2xl shadow-lg">
